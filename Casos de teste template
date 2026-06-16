@@ -1,0 +1,212 @@
+# ✅ Casos de Teste
+
+> Este repositório apresenta dois formatos de documentação de casos de teste utilizados no dia a dia de um QA Engineer.
+
+---
+
+## 📋 Formato 1 — Tabela
+
+### Funcionalidade: Login e Autenticação
+
+| Caso de Teste (ID e Nome) | Prioridade | Descrição | Pré-Condição | Pós-Condição | Passos | Status |
+|---|---|---|---|---|---|---|
+| CT-001 — Login com credenciais válidas | Crítica | Validar que o usuário consegue se autenticar no sistema informando e-mail e senha corretos. | Usuário cadastrado no sistema com e-mail e senha válidos e status ativo. | Usuário autenticado e redirecionado para a área adequada ao seu perfil. | **Dado que** acesso a tela de login do sistema. **Quando** eu informar um e-mail válido e uma senha correta. **E** clicar no botão de entrar. **Então** o sistema deve validar as credenciais com sucesso. **E** emitir um JWT (Access Token + Refresh Token). **E** redirecionar o usuário para a área correspondente ao seu perfil. | ⏳ Pendente |
+| CT-002 — Login com e-mail inválido | Crítica | Validar que o sistema exibe mensagem de erro genérica ao informar e-mail inexistente, sem revelar qual campo está incorreto. | Tela de login acessível. | Mensagem de erro exibida sem revelar qual campo está incorreto. | **Dado que** acesso a tela de login. **Quando** eu informar um e-mail que não existe no sistema e qualquer senha. **E** clicar no botão de entrar. **Então** o sistema deve exibir uma mensagem de erro genérica. **E** não deve indicar se o e-mail ou a senha está incorreto. | ⏳ Pendente |
+| CT-003 — Login com senha incorreta | Crítica | Validar que o sistema exibe mensagem de erro genérica ao informar senha errada, sem revelar qual campo está incorreto. | Usuário cadastrado no sistema com status ativo. | Mensagem de erro exibida sem revelar qual campo está incorreto. | **Dado que** acesso a tela de login. **Quando** eu informar um e-mail válido e uma senha incorreta. **E** clicar no botão de entrar. **Então** o sistema deve exibir uma mensagem de erro genérica. **E** não deve indicar se o e-mail ou a senha está incorreto. | ⏳ Pendente |
+| CT-004 — Login com campos em branco | Alta | Validar que o sistema impede o envio do formulário quando os campos de e-mail e/ou senha estiverem vazios. | Tela de login acessível. | Sistema bloqueia o envio e destaca os campos obrigatórios. | **Dado que** acesso a tela de login. **Quando** eu tentar entrar sem preencher o campo de e-mail e/ou senha. **Então** o sistema deve bloquear o envio. **E** destacar os campos obrigatórios vazios com mensagem de erro. | ⏳ Pendente |
+| CT-005 — Login com usuário inativo | Alta | Validar que o sistema impede o acesso de usuários com status inativo e informa o status da conta. | Usuário cadastrado no sistema com status inativo. | Acesso bloqueado com mensagem informando o status da conta. | **Dado que** acesso a tela de login. **Quando** eu informar as credenciais de um usuário com status inativo. **E** clicar no botão de entrar. **Então** o sistema deve bloquear o acesso. **E** exibir mensagem informando que a conta está inativa. | ⏳ Pendente |
+| CT-006 — Login com usuário bloqueado | Alta | Validar que o sistema impede o acesso de usuários com status bloqueado e informa o status da conta. | Usuário cadastrado no sistema com status bloqueado. | Acesso bloqueado com mensagem informando o status da conta. | **Dado que** acesso a tela de login. **Quando** eu informar as credenciais de um usuário com status bloqueado. **E** clicar no botão de entrar. **Então** o sistema deve bloquear o acesso. **E** exibir mensagem informando que a conta está bloqueada. | ⏳ Pendente |
+
+### Funcionalidade: Controle de Acesso (RBAC)
+
+| Caso de Teste (ID e Nome) | Prioridade | Descrição | Pré-Condição | Pós-Condição | Passos | Status |
+|---|---|---|---|---|---|---|
+| CT-007 — Redirecionamento após login - Perfil Administrador | Alta | Validar que o usuário com perfil Administrador é redirecionado para o Dashboard com acesso completo após autenticação. | Usuário com perfil Administrador cadastrado e ativo no sistema. | Usuário redirecionado para o Dashboard com acesso completo. | **Dado que** acesso a tela de login. **Quando** eu me autenticar com credenciais de um usuário com perfil Administrador. **Então** o sistema deve redirecionar para o Dashboard. **E** o usuário deve ter acesso completo a todas as funcionalidades e configurações do sistema. | ⏳ Pendente |
+| CT-008 — Redirecionamento após login - Perfil Gerente | Alta | Validar que o usuário com perfil Gerente é redirecionado para o Dashboard com visão global, porém sem acesso às configurações de sistema. | Usuário com perfil Gerente cadastrado e ativo no sistema. | Usuário redirecionado para o Dashboard sem acesso às configurações de sistema. | **Dado que** acesso a tela de login. **Quando** eu me autenticar com credenciais de um usuário com perfil Gerente. **Então** o sistema deve redirecionar para o Dashboard. **E** o usuário deve ter visão global dos dados. **E** não deve ter acesso às configurações de sistema. | ⏳ Pendente |
+| CT-009 — Redirecionamento após login - Perfil Operador | Alta | Validar que o usuário com perfil Operador é redirecionado para sua área restrita, visualizando apenas seus próprios dados. | Usuário com perfil Operador cadastrado e ativo no sistema. | Usuário redirecionado para sua área restrita. | **Dado que** acesso a tela de login. **Quando** eu me autenticar com credenciais de um usuário com perfil Operador. **Então** o sistema deve redirecionar para a área restrita do perfil. **E** o usuário deve visualizar apenas os dados da sua própria área. **E** não deve ter acesso ao Dashboard global nem a dados de outros usuários. | ⏳ Pendente |
+| CT-010 — Bloqueio de rota sem sessão válida | Crítica | Validar que o sistema redireciona imediatamente para o login quando o usuário tenta acessar qualquer rota sem uma sessão válida. | Usuário não autenticado ou com sessão expirada. | Usuário redirecionado imediatamente para a tela de login. | **Dado que** não possuo uma sessão válida no sistema. **Quando** eu tentar acessar qualquer rota protegida do sistema. **Então** o middleware deve bloquear o acesso. **E** o sistema deve redirecionar imediatamente para a tela de login. | ⏳ Pendente |
+| CT-011 — Acesso a rota protegida após logout | Alta | Validar que após o logout o usuário não consegue acessar rotas protegidas, mesmo usando o botão voltar do navegador. | Usuário que acabou de realizar logout. | Acesso bloqueado e usuário redirecionado para o login. | **Dado que** realizei o logout do sistema. **Quando** eu tentar acessar uma rota protegida via URL direta ou botão voltar do navegador. **Então** o sistema deve bloquear o acesso. **E** redirecionar imediatamente para a tela de login. | ⏳ Pendente |
+
+### Funcionalidade: Segurança
+
+| Caso de Teste (ID e Nome) | Prioridade | Descrição | Pré-Condição | Pós-Condição | Passos | Status |
+|---|---|---|---|---|---|---|
+| CT-012 — Senha armazenada com hash | Crítica | Validar que as senhas não são armazenadas em texto plano no banco de dados. | Acesso ao banco de dados para verificação técnica. | Senha armazenada como hash, nunca em texto plano. | **Dado que** um usuário é cadastrado ou tem sua senha alterada no sistema. **Quando** verifico o banco de dados. **Então** a senha não deve estar armazenada em texto plano. **E** deve estar armazenada como hash gerado pelo algoritmo de segurança configurado no sistema. | ⏳ Pendente |
+| CT-013 — Prevenção de XSS nos campos de login | Alta | Validar que o sistema realiza escape de HTML em todo conteúdo inserido nos campos de login, prevenindo ataques XSS. | Tela de login acessível. | Conteúdo malicioso neutralizado sem execução de script. | **Dado que** acesso a tela de login. **Quando** eu inserir um script malicioso nos campos de e-mail ou senha. **Então** o sistema deve realizar escape do conteúdo HTML. **E** não deve executar o script inserido. **E** deve tratar o conteúdo como texto simples. | ⏳ Pendente |
+| CT-014 — Segurança da mensagem de erro no login | Alta | Validar que a mensagem de erro exibida no login não revela se o e-mail ou a senha está incorreto. | Tela de login acessível. | Mensagem de erro genérica exibida independente do campo incorreto. | **Dado que** acesso a tela de login. **Quando** eu informar credenciais inválidas. **Então** o sistema deve exibir sempre a mesma mensagem de erro genérica. **E** nunca deve indicar especificamente qual campo está incorreto. **E** não deve revelar se o e-mail existe ou não na base de dados. | ⏳ Pendente |
+
+---
+
+### Legenda de Status
+
+| Ícone | Status |
+|---|---|
+| ✅ | Passou |
+| ❌ | Falhou |
+| ⏳ | Pendente |
+| 🚫 | Bloqueado |
+
+---
+
+## 📝 Formato 2 — Texto Descritivo
+
+### Funcionalidade: Login e Autenticação
+
+---
+
+**01 - Caso de Teste: Login com credenciais válidas**
+**Prioridade:** Crítica
+**Descrição:** Validar que o usuário consegue se autenticar no sistema informando e-mail e senha corretos.
+**Pré-Condição:** Usuário cadastrado no sistema com e-mail e senha válidos e status ativo.
+**Pós-Condição:** Usuário autenticado e redirecionado para a área adequada ao seu perfil.
+**Passos:**
+- Dado que acesso a tela de login do sistema.
+- Quando eu informar um e-mail válido e uma senha correta.
+- E clicar no botão de entrar.
+- Então o sistema deve validar as credenciais com sucesso.
+- E emitir um JWT (Access Token + Refresh Token).
+- E redirecionar o usuário para a área correspondente ao seu perfil.
+
+---
+
+**02 - Caso de Teste: Login com e-mail inválido**
+**Prioridade:** Crítica
+**Descrição:** Validar que o sistema exibe mensagem de erro genérica ao informar e-mail inexistente, sem revelar qual campo está incorreto.
+**Pré-Condição:** Tela de login acessível.
+**Pós-Condição:** Mensagem de erro exibida sem revelar qual campo está incorreto.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu informar um e-mail que não existe no sistema e qualquer senha.
+- E clicar no botão de entrar.
+- Então o sistema deve exibir uma mensagem de erro genérica.
+- E não deve indicar se o e-mail ou a senha está incorreto.
+
+---
+
+**03 - Caso de Teste: Login com senha incorreta**
+**Prioridade:** Crítica
+**Descrição:** Validar que o sistema exibe mensagem de erro genérica ao informar senha errada, sem revelar qual campo está incorreto.
+**Pré-Condição:** Usuário cadastrado no sistema com status ativo.
+**Pós-Condição:** Mensagem de erro exibida sem revelar qual campo está incorreto.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu informar um e-mail válido e uma senha incorreta.
+- E clicar no botão de entrar.
+- Então o sistema deve exibir uma mensagem de erro genérica.
+- E não deve indicar se o e-mail ou a senha está incorreto.
+
+---
+
+**04 - Caso de Teste: Login com campos em branco**
+**Prioridade:** Alta
+**Descrição:** Validar que o sistema impede o envio do formulário quando os campos de e-mail e/ou senha estiverem vazios.
+**Pré-Condição:** Tela de login acessível.
+**Pós-Condição:** Sistema bloqueia o envio e destaca os campos obrigatórios.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu tentar entrar sem preencher o campo de e-mail e/ou senha.
+- Então o sistema deve bloquear o envio.
+- E destacar os campos obrigatórios vazios com mensagem de erro.
+
+---
+
+**05 - Caso de Teste: Login com usuário inativo**
+**Prioridade:** Alta
+**Descrição:** Validar que o sistema impede o acesso de usuários com status inativo e informa o status da conta.
+**Pré-Condição:** Usuário cadastrado no sistema com status inativo.
+**Pós-Condição:** Acesso bloqueado com mensagem informando o status da conta.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu informar as credenciais de um usuário com status inativo.
+- E clicar no botão de entrar.
+- Então o sistema deve bloquear o acesso.
+- E exibir mensagem informando que a conta está inativa.
+
+---
+
+**06 - Caso de Teste: Login com usuário bloqueado**
+**Prioridade:** Alta
+**Descrição:** Validar que o sistema impede o acesso de usuários com status bloqueado e informa o status da conta.
+**Pré-Condição:** Usuário cadastrado no sistema com status bloqueado.
+**Pós-Condição:** Acesso bloqueado com mensagem informando o status da conta.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu informar as credenciais de um usuário com status bloqueado.
+- E clicar no botão de entrar.
+- Então o sistema deve bloquear o acesso.
+- E exibir mensagem informando que a conta está bloqueada.
+
+---
+
+### Funcionalidade: Controle de Acesso (RBAC)
+
+---
+
+**07 - Caso de Teste: Redirecionamento após login - Perfil Administrador**
+**Prioridade:** Alta
+**Descrição:** Validar que o usuário com perfil Administrador é redirecionado para o Dashboard com acesso completo após autenticação.
+**Pré-Condição:** Usuário com perfil Administrador cadastrado e ativo no sistema.
+**Pós-Condição:** Usuário redirecionado para o Dashboard com acesso completo.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu me autenticar com credenciais de um usuário com perfil Administrador.
+- Então o sistema deve redirecionar para o Dashboard.
+- E o usuário deve ter acesso completo a todas as funcionalidades e configurações do sistema.
+
+---
+
+**08 - Caso de Teste: Bloqueio de rota sem sessão válida**
+**Prioridade:** Crítica
+**Descrição:** Validar que o sistema redireciona imediatamente para o login quando o usuário tenta acessar qualquer rota sem uma sessão válida.
+**Pré-Condição:** Usuário não autenticado ou com sessão expirada.
+**Pós-Condição:** Usuário redirecionado imediatamente para a tela de login.
+**Passos:**
+- Dado que não possuo uma sessão válida no sistema.
+- Quando eu tentar acessar qualquer rota protegida do sistema.
+- Então o middleware deve bloquear o acesso.
+- E o sistema deve redirecionar imediatamente para a tela de login.
+
+---
+
+**09 - Caso de Teste: Acesso a rota protegida após logout**
+**Prioridade:** Alta
+**Descrição:** Validar que após o logout o usuário não consegue acessar rotas protegidas, mesmo usando o botão voltar do navegador.
+**Pré-Condição:** Usuário que acabou de realizar logout.
+**Pós-Condição:** Acesso bloqueado e usuário redirecionado para o login.
+**Passos:**
+- Dado que realizei o logout do sistema.
+- Quando eu tentar acessar uma rota protegida via URL direta ou botão voltar do navegador.
+- Então o sistema deve bloquear o acesso.
+- E redirecionar imediatamente para a tela de login.
+
+---
+
+### Funcionalidade: Segurança
+
+---
+
+**10 - Caso de Teste: Prevenção de XSS nos campos de login**
+**Prioridade:** Alta
+**Descrição:** Validar que o sistema realiza escape de HTML em todo conteúdo inserido nos campos de login, prevenindo ataques XSS.
+**Pré-Condição:** Tela de login acessível.
+**Pós-Condição:** Conteúdo malicioso neutralizado sem execução de script.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu inserir um script malicioso nos campos de e-mail ou senha.
+- Então o sistema deve realizar escape do conteúdo HTML.
+- E não deve executar o script inserido.
+- E deve tratar o conteúdo como texto simples.
+
+---
+
+**11 - Caso de Teste: Segurança da mensagem de erro no login**
+**Prioridade:** Alta
+**Descrição:** Validar que a mensagem de erro exibida no login não revela se o e-mail ou a senha está incorreto.
+**Pré-Condição:** Tela de login acessível.
+**Pós-Condição:** Mensagem de erro genérica exibida independente do campo incorreto.
+**Passos:**
+- Dado que acesso a tela de login.
+- Quando eu informar credenciais inválidas.
+- Então o sistema deve exibir sempre a mesma mensagem de erro genérica.
+- E nunca deve indicar especificamente qual campo está incorreto.
+- E não deve revelar se o e-mail existe ou não na base de dados.
