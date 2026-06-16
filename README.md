@@ -20,7 +20,7 @@ Template padronizado para documentação de defeitos, baseado no fluxo real de r
 ---
 
 ### ✅ Casos de Teste
-Template estruturado para escrita de casos de teste no formato BDD (Dado/Quando/Então), com exemplo real de funcionalidade de Login e Autenticação.
+Templates estruturados para escrita de casos de teste apresentados em dois formatos: tabela e texto descritivo, ambos no padrão BDD (Dado/Quando/Então), com exemplos reais de funcionalidades de Login, Controle de Acesso e Segurança.
 
 **Campos cobertos:**
 - ID e nome do caso
